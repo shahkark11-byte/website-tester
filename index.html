@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>اپنی ویب سائٹ دیکھیں | Shahkar Khan HQ</title>
-<meta name="description" content="Gemini کا کوڈ پیسٹ کریں اور اپنی ویب سائٹ فون پر دیکھیں۔ لاگ اِن کی ضرورت نہیں۔">
-<meta property="og:title" content="اپنی ویب سائٹ دیکھیں">
-<meta property="og:description" content="کوڈ پیسٹ کریں اور ویب سائٹ دیکھیں۔ لاگ اِن کی ضرورت نہیں۔">
+<title>دکان کی ویب سائٹ بنائیں | Shahkar Khan HQ</title>
+<meta name="description" content="دکان کا نام اور تصویریں ڈالیں، ویب سائٹ بن جائے گی۔ مفت، لاگ اِن کی ضرورت نہیں۔">
+<meta property="og:title" content="دکان کی ویب سائٹ بنائیں">
+<meta property="og:description" content="دکان کا نام اور تصویریں ڈالیں، ویب سائٹ بن جائے گی۔ مفت۔">
 <meta name="theme-color" content="#FFB321">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23141414'/%3E%3Cpath d='M12 9l-6 7 6 7M20 9l6 7-6 7' fill='none' stroke='%23FFB321' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -54,14 +54,52 @@ textarea{display:block;width:100%;height:112px;margin-top:12px;border:2px solid 
 .acts button{flex:1 1 auto;min-height:50px;font-size:16px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:0 12px}
 .acts .open{background:var(--ink);color:var(--sun)}
 .acts .del{color:var(--red)}
+.fields{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px}
+.fields label,.pick{display:block;font-size:16px;font-weight:700}
+.fields input[type=time]{padding-inline:8px;font-size:16px}
+.fields :is(input,textarea){display:block;min-width:0;width:100%;min-height:52px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:4px 12px;font:400 17px/1.9 Urdu,system-ui,sans-serif}
+.fields :is(input,textarea):focus-visible{outline:4px solid #1257d6;outline-offset:2px}
+.fields .bad{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+.fields textarea{height:150px;margin:0;resize:vertical;text-align:start;direction:inherit}
+.fields .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fields small{display:block;font-size:14px;font-weight:400}
+.tabs{display:flex;border:var(--line);border-radius:16px;overflow:hidden;background:#fff;margin:0 0 14px}
+.tabs button{flex:1;min-height:58px;border:0;background:none;padding:2px 8px;font-size:17px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--sun)}
+.tabs button:focus-visible{outline-offset:-5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{flex:1 1 auto;min-height:48px;font-size:16px;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:0 10px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--sun)}
+.dots{display:inline-flex;vertical-align:middle;margin-inline-end:7px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid #0006;margin-inline-end:-5px}
+.dots i:last-child{margin:0}
+a.big{display:grid;place-items:center;font-weight:700;color:var(--ink);text-decoration:none}
+.small{margin:6px 0 0;font-size:16px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.thumbs li{position:relative;aspect-ratio:1}
+.thumbs img{width:100%;height:100%;object-fit:cover;border:2px solid var(--ink);border-radius:12px;display:block;background:#fff}
+.thumbs button{position:absolute;inset:0;border:0;background:none;padding:0}
+.thumbs .x{inset:auto;top:0;right:0;width:40px;height:40px;display:grid;place-items:start end;padding:4px}
+.thumbs .x span{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--sun);display:grid;place-items:center;font:700 17px/1 system-ui,sans-serif}
+.thumbs .n{position:absolute;bottom:5px;left:5px;min-width:22px;border-radius:7px;background:var(--sun);border:2px solid var(--ink);text-align:center;font:800 13px/1.3 system-ui,sans-serif;pointer-events:none}
+.panel{flex:none;background:var(--sun);border-bottom:var(--line);padding:4px 12px 10px;max-height:60vh;overflow:auto}
+.panel p{margin:0;font-size:16px}
+.panel .big{min-height:52px;font-size:17px;margin-top:6px}
+#sheet{position:absolute;inset:0;z-index:2;background:#0009;display:flex;align-items:flex-end}
+#sheet>div{width:100%;max-height:75%;overflow:auto;background:var(--paper);border-top:var(--line);border-radius:20px 20px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom))}
+#sheet p{margin:0;font-weight:700}
 .note{text-align:center;margin:26px 0 0;font-size:16px}
 #view{position:fixed;inset:0;z-index:10;background:#fff;display:flex;flex-direction:column}
-.bar{flex:none;display:flex;justify-content:space-between;gap:8px;background:var(--ink);padding:calc(6px + env(safe-area-inset-top)) 10px 6px}
-.bar button{min-height:48px;background:var(--sun);border:0;border-radius:12px;padding:0 clamp(8px,3vw,16px);font-size:clamp(14px,4.4vw,16px);white-space:nowrap}
+.bar{flex:none;display:flex;justify-content:space-between;gap:6px;background:var(--ink);padding:calc(6px + env(safe-area-inset-top)) 10px 6px}
+.bar button{min-height:48px;background:var(--sun);border:0;border-radius:12px;padding:0 clamp(6px,2.6vw,16px);font-size:clamp(13px,3.9vw,16px);white-space:nowrap}
+.bar button[aria-expanded=true]{background:#fff}
 #view iframe{flex:1;width:100%;border:0;background:#fff;min-height:0}
 #hint{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:16px;right:16px;text-align:center;background:var(--ink);color:var(--sun);border-radius:14px;padding:4px 12px;pointer-events:none}
 :root[lang=en] body{font:400 18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-:root[lang=en] :is(.steps,.saved,.bar) button{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.3}
+:root[lang=en] .fields label,:root[lang=en] .pick{line-height:1.5}
+:root[lang=en] .fields :is(input,textarea){font-family:system-ui,sans-serif;line-height:1.4}
+:root[lang=en] .panel p{margin:8px 0}
+:root[lang=en] :is(.steps,.saved,.bar,.panel,#sheet,.tabs) :is(button,a.big){font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.3}
 :root[lang=en] h1{line-height:1.2;margin:20px 0 18px}
 :root[lang=en] h2{line-height:1.3;margin-bottom:12px}
 :root[lang=en] .msg p+p{margin-top:6px}
@@ -79,27 +117,67 @@ textarea{display:block;width:100%;height:112px;margin-top:12px;border:2px solid 
       <button data-lang="ur" lang="ur">اردو</button><button data-lang="en" lang="en">English</button>
     </div>
   </div>
-  <h1 data-t="title">اپنی ویب سائٹ دیکھیں</h1>
+  <h1 data-t="title">دکان کی ویب سائٹ بنائیں</h1>
 
-  <ol class="steps">
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="make" data-t="tMake"></button><button role="tab" data-tab="test" data-t="tTest"></button>
+  </div>
+
+  <ol class="steps" id="make">
     <li>
-      <div class="head"><span class="num">1</span><p data-t="s1">Gemini میں پورا کوڈ کاپی کریں</p></div>
+      <div class="head"><span class="num">1</span><p data-t="m1"></p></div>
+      <div class="fields">
+        <div class="chips" data-pick="kind" role="group"><button data-v="site" data-t="kSite"></button><button data-v="card" data-t="kCard"></button></div>
+        <label><span data-t="fName"></span><input id="fName" autocomplete="off" maxlength="60" dir="auto"></label>
+        <label class="cardOnly"><span data-t="fOffer"></span><input id="fOffer" autocomplete="off" maxlength="90" dir="auto"></label>
+        <div class="siteOnly"><div class="pick" data-t="fTrade"></div>
+        <div class="chips" data-pick="trade" role="group"><button data-v="food" data-t="food"></button><button data-v="grocery" data-t="grocery"></button><button data-v="clothes" data-t="clothes"></button><button data-v="beauty" data-t="beauty"></button><button data-v="repair" data-t="repair"></button><button data-v="other" data-t="other"></button></div></div>
+        <label class="siteOnly"><span data-t="fSells"></span><small data-t="fSellsHow"></small><textarea id="fSells" autocomplete="off" maxlength="2000" dir="auto"></textarea></label>
+        <label><span data-t="fPhone"></span><input id="fPhone" type="tel" autocomplete="off" maxlength="20" dir="ltr"></label>
+        <label><span data-t="fArea"></span><input id="fArea" autocomplete="off" maxlength="80" dir="auto"></label>
+        <div class="two siteOnly"><label><span data-t="fFrom"></span><input id="fFrom" type="time"></label><label><span data-t="fTo"></span><input id="fTo" type="time"></label></div>
+        <label class="siteOnly"><span data-t="fLine"></span><input id="fLine" autocomplete="off" maxlength="60" dir="auto"></label>
+        <label class="siteOnly"><span data-t="fAbout"></span><input id="fAbout" autocomplete="off" maxlength="300" dir="auto"></label>
+      </div>
+    </li>
+    <li id="photoStep">
+      <div class="head"><span class="num" id="photoNum">2</span><p data-t="sPhotos"></p></div>
+      <button class="big" id="add" data-t="addPhotos"></button>
+      <p class="small" id="photoNote" role="status" data-t="photoHelp"></p>
+      <ul class="thumbs" id="tray"></ul>
+      <button class="link" id="noPhotos" data-t="noPhotos" hidden></button>
     </li>
     <li>
-      <div class="head"><span class="num">2</span><p data-t="s2">کوڈ یہاں پیسٹ کریں</p></div>
-      <button class="big" id="paste" data-t="paste">پیسٹ کریں</button>
+      <div class="head"><span class="num">3</span><p data-t="m3"></p></div>
+      <div class="fields">
+        <div class="chips" data-pick="look" role="group" id="looks"></div>
+        <div class="pick" data-t="fText"></div>
+        <div class="chips" data-pick="text" role="group"><button data-v="urdu">اردو</button><button data-v="roman">Roman Urdu</button><button data-v="english">English</button></div>
+      </div>
+      <button class="big go" id="build" data-t="build"></button>
+      <p class="small ok" id="askNote" role="status"></p>
+    </li>
+  </ol>
+
+  <ol class="steps" id="test" hidden>
+    <li>
+      <div class="head"><span class="num">1</span><p data-t="s1"></p></div>
+    </li>
+    <li>
+      <div class="head"><span class="num">2</span><p data-t="s2"></p></div>
+      <button class="big" id="paste" data-t="paste"></button>
       <textarea id="code" aria-label="کوڈ" placeholder="&lt;html&gt; ..." spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
-      <div class="row"><span class="ok" id="status" role="status"></span><button class="link" id="clear" data-t="clear" hidden>صاف کریں</button></div>
+      <div class="row"><span class="ok" id="status" role="status"></span><button class="link" id="clear" data-t="clear" hidden></button></div>
     </li>
-    <li>
-      <div class="head"><span class="num">3</span><p data-t="s3">اب یہ بٹن دبائیں</p></div>
-      <button class="big go" id="go" data-t="go">ویب سائٹ دیکھیں</button>
+    <li id="goStep">
+      <div class="head"><span class="num">4</span><p data-t="s3"></p></div>
+      <button class="big go" id="go" data-t="go"></button>
       <div class="msg" id="msg" role="alert" hidden>
         <p class="t" id="msgTitle"></p>
         <p id="msgText"></p>
         <p class="quote" id="msgPrompt"></p>
-        <button class="big" id="copyPrompt" data-t="copy">یہ پیغام کاپی کریں</button>
-        <button class="link" id="anyway" data-t="anyway">پھر بھی ویب سائٹ دیکھیں</button>
+        <button class="big" id="copyPrompt" data-t="copy"></button>
+        <button class="link" id="anyway" data-t="anyway"></button>
       </div>
     </li>
   </ol>
@@ -113,10 +191,14 @@ textarea{display:block;width:100%;height:112px;margin-top:12px;border:2px solid 
 </main>
 
 <div id="view" hidden>
-  <div class="bar" id="bar"><button id="back" data-t="back">واپس</button><button id="file" data-t="file">فائل ڈاؤن لوڈ</button><button id="full" data-t="full">پوری سکرین</button></div>
+  <div class="bar" id="bar"><button id="back" data-t="back">واپس</button><button id="pics" data-t="pics" aria-expanded="false"></button><button id="file" data-t="file">فائل ڈاؤن لوڈ</button><button id="full" data-t="full">پوری سکرین</button></div>
+  <div class="panel" id="panel" hidden><p id="panelText" role="status"></p><button class="big" id="add2" data-t="addPhotos"></button><button class="big" id="gallery" hidden></button></div>
+  <div id="sheet" role="dialog" aria-modal="true" hidden><div><p data-t="choose"></p><ul class="thumbs" id="choices"></ul><button class="big" id="add3" data-t="addPhotos"></button><button class="link" id="closeSheet" data-t="close"></button></div></div>
   <div id="hint" data-t="hint" hidden>واپس آنے کے لیے فون سے back کریں</div>
 </div>
+<input type="file" id="picker" accept="image/*" multiple hidden>
 
+<script src="maker.js?v=1"></script>
 <script>
 (() => {
 'use strict';
@@ -126,31 +208,53 @@ const KEY = 'website-tester-v1', LANG = 'website-tester-lang', MAX = 20;
 /* ---------- Words in both languages ---------- */
 const WORDS = {
   ur: {
-    page: 'اپنی ویب سائٹ دیکھیں | Shahkar Khan HQ', title: 'اپنی ویب سائٹ دیکھیں',
+    page: 'دکان کی ویب سائٹ بنائیں | Shahkar Khan HQ', title: 'دکان کی ویب سائٹ بنائیں',
     s1: 'Gemini میں پورا کوڈ کاپی کریں', s2: 'کوڈ یہاں پیسٹ کریں', s3: 'اب یہ بٹن دبائیں',
     paste: 'پیسٹ کریں', clear: 'صاف کریں', go: 'ویب سائٹ دیکھیں', yours: 'آپ کی ویب سائٹیں',
-    note: 'آپ کا کوڈ صرف آپ کے فون میں رہتا ہے۔', back: 'واپس', file: 'فائل ڈاؤن لوڈ', full: 'پوری سکرین',
+    note: 'آپ کی تصویریں اور ویب سائٹیں صرف آپ کے فون میں رہتی ہیں۔', back: 'واپس', file: 'ڈاؤن لوڈ', full: 'پوری سکرین',
     hint: 'واپس آنے کے لیے فون سے back کریں', got: 'کوڈ آ گیا', hold: 'ڈبے کو دبا کر رکھیں، پھر Paste چنیں',
     open: 'دیکھیں', download: 'ڈاؤن لوڈ کریں', del: 'ہٹائیں', sure: 'پکا ہٹائیں؟',
     copy: 'یہ پیغام کاپی کریں', copied: 'کاپی ہو گیا', anyway: 'پھر بھی ویب سائٹ دیکھیں',
     code: 'کوڈ', site: 'ویب سائٹ', untitled: 'میری ویب سائٹ',
-    ask: 'پوری ویب سائٹ ایک ہی HTML فائل میں بنائیں۔ CSS اور JavaScript بھی اسی فائل میں رکھیں۔ شروع سے آخر تک پورا کوڈ دیں۔',
-    empty: ['پہلے کوڈ پیسٹ کریں', 'اوپر نمبر 2 والا بٹن دبائیں۔'],
+    ask: 'پوری ویب سائٹ ایک ہی HTML فائل میں بنائیں۔ CSS اور JavaScript بھی اسی فائل میں رکھیں۔ تصویروں کے نام photo1.jpg، photo2.jpg رکھیں۔ شروع سے آخر تک پورا کوڈ دیں۔',
+    tMake: 'ویب سائٹ بنائیں', tTest: 'اپنا کوڈ چلائیں', m1: 'دکان کے بارے میں لکھیں', m3: 'رنگ چنیں، پھر بٹن دبائیں', build: 'ویب سائٹ بنائیں', buildCard: 'آفر کارڈ بنائیں',
+    kSite: 'ویب سائٹ', kCard: 'آفر کارڈ', fName: 'دکان کا نام', fOffer: 'آفر کیا ہے؟', fTrade: 'کیسی دکان ہے؟',
+    food: 'کھانا', grocery: 'راشن', clothes: 'کپڑے', beauty: 'سیلون', repair: 'مرمت', other: 'کچھ اور',
+    fSells: 'دکان پر کیا ملتا ہے؟', fSellsHow: 'ہر لائن میں ایک چیز اور اس کی قیمت لکھیں، جیسے: بریانی 350',
+    fPhone: 'دکان کا WhatsApp نمبر', fArea: 'علاقہ اور شہر', fFrom: 'کھلنے کا وقت', fTo: 'بند ہونے کا وقت', fLine: 'اوپر کی بڑی لائن (نہ لکھیں تو بھی ٹھیک ہے)', fAbout: 'دکان کی کہانی (نہ لکھیں تو بھی ٹھیک ہے)', fText: 'ویب سائٹ کی زبان',
+    fresh: 'تازہ', premium: 'شاندار', bold: 'شوخ', warm: 'روایتی', askFill: 'پہلے یہ خانہ بھریں۔', edit: 'تبدیل کریں',
+    sPhotos: 'دکان کی تصویریں لگائیں', addPhotos: 'تصویریں چنیں', photoHelp: 'تصویریں خود ویب سائٹ میں لگ جائیں گی۔',
+    noPhotos: 'سب تصویریں ہٹائیں', photoBad: 'یہ تصویر نہیں کھلی۔ دوسری تصویر چنیں۔', photoMax: 'زیادہ سے زیادہ 20 تصویریں لگ سکتی ہیں۔',
+    photoWait: 'تصویریں تیار ہو رہی ہیں', remove: 'تصویر ہٹائیں',
+    pics: 'تصویریں', tapPic: 'جو تصویر بدلنی ہے، ویب سائٹ پر اسے دبائیں۔', noSpots: 'اس ویب سائٹ میں تصویر کی جگہ نہیں ہے۔ آپ کی تصویریں گیلری میں لگیں گی۔',
+    gallery: 'باقی تصویریں گیلری میں لگائیں', choose: 'یہاں کون سی تصویر لگانی ہے؟', close: 'بند کریں',
+    empty: ['پہلے کوڈ پیسٹ کریں', 'اوپر نمبر 2 پر کوڈ پیسٹ کریں۔'],
     nocode: ['یہ کوڈ نہیں ہے', 'Gemini کو یہ پیغام بھیجیں، پھر نیا کوڈ یہاں پیسٹ کریں۔'],
     react: ['یہ کوڈ یہاں نہیں چلے گا', 'Gemini کو یہ پیغام بھیجیں، پھر نیا کوڈ یہاں پیسٹ کریں۔'],
     cutoff: ['کوڈ ادھورا ہے', 'Gemini کو یہ پیغام بھیجیں، پھر پورا کوڈ یہاں پیسٹ کریں۔'],
     files: ['کوڈ کا کچھ حصہ باقی ہے', 'Gemini کو یہ پیغام بھیجیں، پھر نیا کوڈ یہاں پیسٹ کریں۔']
   },
   en: {
-    page: 'See your website | Shahkar Khan HQ', title: 'See your website',
+    page: 'Make a shop website | Shahkar Khan HQ', title: 'Make a shop website',
     s1: 'Copy all the code in Gemini', s2: 'Paste the code here', s3: 'Now press this button',
     paste: 'Paste', clear: 'Clear', go: 'See the website', yours: 'Your websites',
-    note: 'Your code stays on your phone only.', back: 'Back', file: 'Download file', full: 'Full screen',
+    note: 'Your photos and websites stay on your phone only.', back: 'Back', file: 'Download', full: 'Full screen',
     hint: 'To come back, go back on your phone', got: 'Code added', hold: 'Press and hold the box, then choose Paste',
     open: 'Open', download: 'Download', del: 'Remove', sure: 'Remove it?',
     copy: 'Copy this message', copied: 'Copied', anyway: 'See the website anyway',
     code: 'Code', site: 'Website', untitled: 'My website',
-    ask: 'Make the whole website in one HTML file. Put the CSS and JavaScript in the same file. Give me the full code from start to end.',
+    ask: 'Make the whole website in one HTML file. Put the CSS and JavaScript in the same file. Name the pictures photo1.jpg, photo2.jpg and so on. Give me the full code from start to end.',
+    tMake: 'Make a website', tTest: 'Test my code', m1: 'Tell us about the shop', m3: 'Pick a style, then press the button', build: 'Make the website', buildCard: 'Make the offer card',
+    kSite: 'Website', kCard: 'Offer card', fName: 'Shop name', fOffer: 'What is the offer?', fTrade: 'What kind of shop?',
+    food: 'Food', grocery: 'Grocery', clothes: 'Clothes', beauty: 'Salon', repair: 'Repairs', other: 'Other',
+    fSells: 'What does the shop sell?', fSellsHow: 'One thing on each line, with its price. For example: Biryani 350',
+    fPhone: "Shop's WhatsApp number", fArea: 'Area and city', fFrom: 'Opens at', fTo: 'Closes at', fLine: 'Big line at the top (optional)', fAbout: "The shop's story (optional)", fText: 'Language on the website',
+    fresh: 'Fresh', premium: 'Premium', bold: 'Bold', warm: 'Warm', askFill: 'Fill in this box first.', edit: 'Edit',
+    sPhotos: 'Add photos of the shop', addPhotos: 'Choose photos', photoHelp: 'The photos go into the website by themselves.',
+    noPhotos: 'Remove all photos', photoBad: 'This photo did not open. Choose another one.', photoMax: 'You can add up to 20 photos.',
+    photoWait: 'Getting the photos ready', remove: 'Remove photo',
+    pics: 'Photos', tapPic: 'Tap the picture on the website that you want to change.', noSpots: 'This website has no places for pictures. Your photos go into a gallery.',
+    gallery: 'Put the other photos in a gallery', choose: 'Which photo goes here?', close: 'Close',
     empty: ['Paste the code first', 'Press the button in step 2.'],
     nocode: ['This is not code', 'Send this message to Gemini, then paste the new code here.'],
     react: ['This code will not work here', 'Send this message to Gemini, then paste the new code here.'],
@@ -170,7 +274,9 @@ function setLang(l) {
   document.querySelectorAll('[data-t]').forEach(el => { el.textContent = say(el.dataset.t); });
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
   $('code').setAttribute('aria-label', say('code'));
-  showStatus(); draw();
+  document.querySelectorAll('[data-look]').forEach(el => { el.textContent = say(el.dataset.look); });
+  $('askNote').textContent = '';
+  showStatus(); draw(); drawTray(); drawPanel(); drawForm();
   if (!$('msg').hidden) tell(problem, pending);
 }
 
@@ -245,7 +351,58 @@ function titleOf(html) {
 /* ---------- Helper that runs inside the sandboxed website only ----------
    The sandbox has no storage and no address of its own, so links and
    localStorage need a little help to act as they do on a real site. */
-function helper() {
+function helper(S) {
+  const tell = m => parent.postMessage(m, '*');
+  const holder = i => 'data:image/svg+xml;slot=' + i + ';base64,' + S.empty;
+  let picking = S.picking;
+  // Which picture place is this element showing?
+  const find = text => {
+    const m = /^data:image\/[a-z+]+;slot=(\d+);|url\(["']?data:image\/[a-z+]+;slot=(\d+);/.exec(text);
+    if (m) return +(m[1] || m[2]);
+    for (const i in S.links) if (text.includes(S.links[i])) return +i;
+    return -1;
+  };
+  const slotAt = (x, y) => {
+    const over = document.elementsFromPoint(x, y);
+    document.querySelectorAll('img').forEach(im => {
+      const r = im.getBoundingClientRect();
+      if (x >= r.left && x <= r.right && y >= r.top && y <= r.bottom && !over.includes(im)) over.push(im);
+    });
+    for (const el of over) {
+      if (el.tagName === 'IMG') { const i = find(el.currentSrc || el.src); if (i >= 0) return i; }
+      for (const part of [null, '::before', '::after']) {
+        const bg = getComputedStyle(el, part).backgroundImage;
+        if (bg && bg !== 'none') { const i = find(bg); if (i >= 0) return i; }
+      }
+    }
+    return -1;
+  };
+  const mark = () => {
+    let st = document.getElementById('tester-pick');
+    if (!picking) { if (st) st.remove(); return; }
+    if (!st) { st = document.createElement('style'); st.id = 'tester-pick'; st.textContent = 'img{outline:4px dashed #FFB321!important;outline-offset:-4px!important}'; document.head.append(st); }
+  };
+  addEventListener('message', e => {
+    if (e.source === parent && e.data && typeof e.data.picking === 'boolean') { picking = e.data.picking; mark(); }
+  });
+  addEventListener('click', e => {
+    const onEmpty = e.target.tagName === 'IMG' && e.target.src.startsWith('data:image/svg+xml;slot=');
+    if (!picking && !onEmpty) return;
+    const i = slotAt(e.clientX, e.clientY);
+    if (!picking && i < 0) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (i >= 0) tell({ slot: i });
+  }, true);
+  // A picture link that does not work becomes an empty place to tap.
+  addEventListener('error', e => {
+    const t = e.target;
+    if (!t || t.tagName !== 'IMG') return;
+    const i = find(t.currentSrc || t.src);
+    if (i >= 0 && !t.src.startsWith('data:')) { t.removeAttribute('srcset'); t.src = holder(i); }
+  }, true);
+  addEventListener('scroll', () => tell({ y: scrollY }), { passive: true });
+  addEventListener('load', () => { mark(); if (S.y) scrollTo({ top: S.y, behavior: 'instant' }); });
+
   for (const k of ['localStorage', 'sessionStorage']) {
     try { window[k].length; } catch (e) {
       const m = new Map();
@@ -279,20 +436,57 @@ function helper() {
   });
 }
 
-/* ---------- Saved websites (this phone only) ---------- */
-function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
-function store(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); return true; } catch (e) { return false; } }
-function save(html) {
-  const list = load().filter(x => x.html !== html);
-  list.unshift({ name: titleOf(html), html, at: Date.now() });
-  store(list.slice(0, MAX));
+/* ---------- Saved websites and photos (this phone only) ---------- */
+let sites = [], tray = [], db = null;
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+function openDb() {
+  return new Promise(done => {
+    try {
+      const r = indexedDB.open('website-tester', 1);
+      r.onupgradeneeded = () => { r.result.createObjectStore('sites', { keyPath: 'id' }); r.result.createObjectStore('draft'); };
+      r.onsuccess = () => done(r.result);
+      r.onerror = r.onblocked = () => done(null);
+    } catch (e) { done(null); }
+  });
+}
+// Without a database (some private windows) everything still works until the page closes.
+function write(store, job) {
+  return new Promise(done => {
+    if (!db) return done(false);
+    try {
+      const t = db.transaction(store, 'readwrite');
+      job(t.objectStore(store));
+      t.oncomplete = () => done(true); t.onerror = t.onabort = () => done(false);
+    } catch (e) { done(false); }
+  });
+}
+function read(store, ask) {
+  return new Promise(done => {
+    if (!db) return done(null);
+    try { const r = ask(db.transaction(store).objectStore(store)); r.onsuccess = () => done(r.result); r.onerror = () => done(null); }
+    catch (e) { done(null); }
+  });
+}
+const keepDraft = (k, v) => write('draft', s => s.put(v, k));
+function save(site) {
+  site.at = Date.now();
+  sites = [site, ...sites.filter(x => x.id !== site.id)];
+  const old = sites.splice(MAX);
+  write('sites', s => { s.put(site); old.forEach(x => s.delete(x.id)); });
   draw();
 }
+function newSite(html) {
+  const old = sites.find(x => x.html === html && !x.made);
+  const site = old || { id: newId(), name: titleOf(html), html, photos: [], map: {}, gallery: false };
+  if (tray.length) site.photos = tray.slice();
+  save(site);
+  return site;
+}
 function draw() {
-  const list = load(), ul = $('saved');
+  const ul = $('saved');
   ul.textContent = '';
-  $('savedBox').hidden = !list.length;
-  list.forEach(item => {
+  $('savedBox').hidden = !sites.length;
+  sites.forEach(item => {
     const li = document.createElement('li'), n = document.createElement('div'), acts = document.createElement('div');
     n.className = 'name'; n.dir = 'auto'; n.textContent = item.name;
     acts.className = 'acts';
@@ -300,47 +494,163 @@ function draw() {
       const b = document.createElement('button');
       b.textContent = label; b.className = cls; b.addEventListener('click', () => fn(b)); acts.append(b);
     };
-    btn(say('open'), 'open', () => show(item.html));
+    btn(say('open'), 'open', () => show(item));
+    if (item.made) btn(say('edit'), '', () => {
+      fill(item.made); tray = item.photos.slice(); keepForm(); keepDraft('photos', tray); drawTray(); setTab('make');
+      $('make').scrollIntoView({ behavior: 'smooth' });
+    });
     btn(say('download'), '', () => download(item));
     btn(say('del'), 'del', b => {
       if (!b.dataset.sure) {
         b.dataset.sure = 1; b.textContent = say('sure');
         setTimeout(() => { delete b.dataset.sure; b.textContent = say('del'); }, 4000);
-      } else { store(load().filter(x => x.html !== item.html)); draw(); }
+      } else { sites = sites.filter(x => x.id !== item.id); write('sites', s => s.delete(item.id)); draw(); }
     });
     li.append(n, acts); ul.append(li);
   });
 }
+
+/* ---------- Photos: made smaller here, then written into the page itself ---------- */
+async function shrink(file) {
+  const url = URL.createObjectURL(file), im = new Image();
+  try {
+    im.src = url; await im.decode();
+    const clear = /png|webp|gif/.test(file.type) && seeThrough(im);
+    const most = clear ? 900 : 1400, k = Math.min(1, most / Math.max(im.naturalWidth, im.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(im.naturalWidth * k)); c.height = Math.max(1, Math.round(im.naturalHeight * k));
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    return { id: newId(), url: clear ? c.toDataURL('image/webp', .85) : c.toDataURL('image/jpeg', .8) };
+  } finally { URL.revokeObjectURL(url); }
+}
+function seeThrough(im) {
+  const c = document.createElement('canvas'); c.width = c.height = 48;
+  const x = c.getContext('2d'); x.drawImage(im, 0, 0, 48, 48);
+  return x.getImageData(0, 0, 48, 48).data.some((v, i) => i % 4 === 3 && v < 240);
+}
+async function addPhotos(files, have) {
+  const out = []; let note = '';
+  for (const f of files) {
+    if (have + out.length >= 20) { note = 'photoMax'; break; }
+    try { out.push(await shrink(f)); } catch (e) { note = 'photoBad'; }
+  }
+  return { out, note };
+}
+function thumbs(ul, photos, tap, drop) {
+  ul.textContent = '';
+  photos.forEach((ph, i) => {
+    const li = document.createElement('li'), im = document.createElement('img'), n = document.createElement('span');
+    im.src = ph.url; im.alt = ''; n.className = 'n'; n.textContent = i + 1;
+    li.append(im, n);
+    const b = document.createElement('button');
+    if (tap) { b.setAttribute('aria-label', String(i + 1)); b.addEventListener('click', () => tap(ph)); }
+    else {
+      const x = document.createElement('span');
+      b.className = 'x'; x.textContent = '×'; b.append(x);
+      b.setAttribute('aria-label', say('remove')); b.addEventListener('click', () => drop(ph));
+    }
+    li.append(b); ul.append(li);
+  });
+}
+function drawTray() {
+  thumbs($('tray'), tray, null, ph => { tray = tray.filter(x => x !== ph); keepDraft('photos', tray); drawTray(); });
+  $('noPhotos').hidden = !tray.length;
+}
+
+/* ---------- Picture places in the pasted code ---------- */
+const isPicture = u => /\.(jpe?g|png|webp|gif|avif)([?#]|$)/i.test(u) || /^(https?:)?\/\/([\w-]+\.)*(unsplash\.com|placehold\.co|placeholder\.com|picsum\.photos|dummyimage\.com|loremflickr\.com|pexels\.com|pixabay\.com)\//i.test(u);
+const isWeb = u => /^(https?:)?\/\//i.test(u);
+const numbered = u => { const m = /(?:^|\/)photo[-_ ]?0*(\d+)\.\w+$/i.exec(u); return m ? +m[1] : 0; };
+function places(html) {
+  const found = new Map();
+  const add = (at, u) => { if (u.trim() && !/^\s*(data|blob):|[<>`'"{}\n]|\.svg([?#]|$)/i.test(u) && !found.has(at)) found.set(at, u); };
+  for (const m of html.matchAll(/<img\b[^>]*?\ssrc\s*=\s*(["'])(.*?)\1/gi)) add(m.index + m[0].length - 1 - m[2].length, m[2]);
+  for (const m of html.matchAll(/(url\(\s*(?:["']|&quot;|&#39;)?)([^"')\s&]+(?:&amp;[^"')\s&]+)*)/gi)) if (isPicture(m[2])) add(m.index + m[1].length, m[2]);
+  for (const m of html.matchAll(/(["'`])([^"'`\s<>]+)\1/g)) {
+    if (!isPicture(m[2])) continue;
+    const tag = /<(\w+)[^<>]*$/.exec(html.slice(Math.max(0, m.index - 400), m.index));
+    if (tag && /^(meta|link|source|script)$/i.test(tag[1]) && !/^<script[^<>]*>/i.test(tag[0])) continue;
+    add(m.index + 1, m[2]);
+  }
+  return [...found].sort((a, b) => a[0] - b[0]).map(([at, u]) => ({ at, u }));
+}
+// Photos go in by number (photo1.jpg gets the first), other places in order.
+function assign(site) {
+  const list = places(site.html), byId = new Map(site.photos.map(p => [p.id, p])), count = {}, given = {};
+  list.forEach(s => { count[s.u] = (count[s.u] || 0) + 1; });
+  let next = 0;
+  list.forEach((s, i) => {
+    if (byId.has(site.map[i])) { s.photo = byId.get(site.map[i]); return; }
+    if (/logo|icon|avatar/i.test(s.u)) return;
+    const n = numbered(s.u);
+    if (n) { s.photo = site.photos[n - 1]; return; }
+    const same = count[s.u] < 3 && !/placeholder|placehold|default|sample/i.test(s.u);
+    if (same && s.u in given) { s.photo = given[s.u]; return; }
+    s.photo = site.photos[next++]; given[s.u] = s.photo;
+  });
+  const used = new Set(list.map(s => s.photo));
+  return { list, spare: site.photos.filter(p => !used.has(p)) };
+}
+const EMPTY = btoa('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800"><rect width="800" height="800" fill="#d9d4c7"/><g fill="none" stroke="#141414" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M290 340h50l25-40h70l25 40h50a20 20 0 0 1 20 20v140a20 20 0 0 1-20 20H290a20 20 0 0 1-20-20V360a20 20 0 0 1 20-20z"/><path d="M400 385v90M355 430h90"/></g></svg>');
+const PLAIN = 'data:image/svg+xml;base64,' + btoa('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#e6e1d6"/><stop offset="1" stop-color="#c9c2b2"/></linearGradient></defs><rect width="800" height="800" fill="url(#g)"/></svg>');
+function build(site, preview) {
+  const { list, spare } = assign(site), links = {};
+  let html = '', at = 0;
+  list.forEach((s, i) => {
+    let u = s.u;
+    if (s.photo) u = preview ? s.photo.url.replace(';base64,', ';slot=' + i + ';base64,') : s.photo.url;
+    else if (!isWeb(u)) u = preview ? 'data:image/svg+xml;slot=' + i + ';base64,' + EMPTY : PLAIN;
+    else links[i] = u.replace(/&amp;/g, '&');
+    html += site.html.slice(at, s.at) + u; at = s.at + s.u.length;
+  });
+  html += site.html.slice(at);
+  if (site.photos.length) html = html.replace(/(<img\b[^>]*?)\ssrcset\s*=\s*(["']).*?\2/gi, '$1').replace(/<source\b[^>]*\ssrcset\s*=[^>]*>/gi, '');
+  if (spare.length && (site.gallery || !list.length)) {
+    const bit = '\n<section style="padding:24px 16px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">\n' +
+      spare.map(p => '<img src="' + p.url + '" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block">').join('\n') + '\n</section>\n';
+    const foot = html.toLowerCase().lastIndexOf('<footer');
+    html = foot > 0 ? html.slice(0, foot) + bit + html.slice(foot) : addBefore(html, 'body', bit);
+  }
+  return { html, links, spots: list.length, spare: spare.length };
+}
+
 function download(item) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([item.html], { type: 'text/html;charset=utf-8' }));
+  a.href = URL.createObjectURL(new Blob([build(item).html], { type: 'text/html;charset=utf-8' }));
   a.download = 'index.html'; // the name website hosts expect
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
 
 /* ---------- Show the website ---------- */
-let frame = null, current = '', hintTimer = 0;
-function show(html) {
+let frame = null, current = null, hintTimer = 0, picking = false, scrolled = 0, slot = -1, spots = 0, spare = 0;
+function show(site) {
+  current = site; scrolled = 0; picking = false;
+  render(); drawPanel();
+  $('view').hidden = false; $('home').hidden = true;
+  history.pushState('view', '');
+}
+function render() {
+  const made = build(current, true);
+  spots = made.spots; spare = made.spare;
   if (frame) frame.remove();
-  current = html;
   frame = document.createElement('iframe');
   frame.title = say('site');
   // Never add allow-same-origin: it would let pasted code read this page.
   frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-top-navigation-to-custom-protocols');
-  frame.srcdoc = addHead(html, '<script>(' + helper + ')()<\/script>');
+  const facts = JSON.stringify({ links: made.links, empty: EMPTY, y: scrolled, picking }).replace(/</g, '\\u003c');
+  frame.srcdoc = addHead(made.html, '<script>(' + helper + ')(' + facts + ')<\/script>');
   $('view').append(frame);
-  $('view').hidden = false; $('home').hidden = true;
-  history.pushState('view', '');
 }
 function hide() {
   if (frame) frame.remove();
-  frame = null;
+  frame = null; current = null; picking = false;
   $('view').hidden = true; $('home').hidden = false;
 }
 // Full screen shows nothing but the website. The phone's own back button ends it.
 function setFull(on) {
   clearTimeout(hintTimer);
+  if (on) setPicking(false);
   $('bar').hidden = on; $('hint').hidden = !on;
   if (on) hintTimer = setTimeout(() => { $('hint').hidden = true; }, 3000);
 }
@@ -353,13 +663,122 @@ document.addEventListener('fullscreenchange', () => {
   if (!document.fullscreenElement && history.state === 'full') history.back();
 });
 addEventListener('popstate', () => {
-  setFull(false);
+  setFull(false); $('sheet').hidden = true;
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  if (history.state !== 'view' && frame) hide();
+  if (!history.state && frame) hide();
 });
 $('back').addEventListener('click', () => history.back());
-$('file').addEventListener('click', () => download({ name: titleOf(current), html: current }));
+$('file').addEventListener('click', () => download(current));
 if (history.state) history.replaceState(null, '');
+
+/* ---------- Change photos while looking at the website ---------- */
+function setPicking(on) {
+  picking = on;
+  if (frame) frame.contentWindow.postMessage({ picking: on }, '*');
+  drawPanel();
+}
+function drawPanel(note) {
+  $('panel').hidden = !picking;
+  $('pics').setAttribute('aria-expanded', picking);
+  $('panelText').textContent = say(note || (spots ? 'tapPic' : 'noSpots'));
+  $('gallery').textContent = say('gallery');
+  $('gallery').hidden = !(spots && spare && current && !current.gallery);
+}
+$('pics').addEventListener('click', () => setPicking(!picking));
+$('gallery').addEventListener('click', () => { current.gallery = true; save(current); scrolled = 1e6; render(); drawPanel(); });
+// The website may only say which picture was tapped and how far it is scrolled.
+addEventListener('message', e => {
+  if (!frame || e.source !== frame.contentWindow || !e.data) return;
+  const { slot: i, y } = e.data;
+  if (Number.isFinite(y)) scrolled = y;
+  if (!Number.isInteger(i) || i < 0 || i >= spots || history.state !== 'view') return;
+  if (navigator.userActivation && !navigator.userActivation.isActive) return;
+  slot = i; history.pushState('pick', ''); drawChoices();
+  $('sheet').hidden = false;
+});
+const drawChoices = () => thumbs($('choices'), current.photos, put);
+function put(ph) {
+  current.map[slot] = ph.id; save(current); render(); drawPanel();
+  if (history.state === 'pick') history.back();
+}
+$('closeSheet').addEventListener('click', () => history.back());
+$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) history.back(); });
+
+/* ---------- Bring photos in: choose, paste or drop ---------- */
+async function bring(files) {
+  files = [...files].filter(f => !f.type || f.type.startsWith('image/'));
+  if (!files.length) return;
+  const site = current, sheet = !$('sheet').hidden, at = slot;
+  $('photoNote').textContent = $('panelText').textContent = say('photoWait');
+  const { out, note } = await addPhotos(files, (site || { photos: tray }).photos.length);
+  $('photoNote').textContent = say(note || 'photoHelp');
+  if (!site) { tray = tray.concat(out); keepDraft('photos', tray); drawTray(); return; }
+  site.photos = site.photos.concat(out);
+  if (site.made) site.html = makeSite.make(site.made, site.photos.length);
+  if (current !== site) return save(site);
+  if (sheet && out.length) { slot = at; put(out[0]); } else { save(site); render(); }
+  drawPanel(note);
+}
+for (const id of ['add', 'add2', 'add3']) $(id).addEventListener('click', () => $('picker').click());
+$('picker').addEventListener('change', async () => { const f = [...$('picker').files]; $('picker').value = ''; await bring(f); });
+$('noPhotos').addEventListener('click', () => { tray = []; keepDraft('photos', tray); drawTray(); });
+addEventListener('paste', e => {
+  const files = e.clipboardData ? [...e.clipboardData.files] : [];
+  if (files.length) { e.preventDefault(); bring(files); }
+});
+addEventListener('dragover', e => { if (e.dataTransfer.types.includes('Files')) e.preventDefault(); });
+addEventListener('drop', e => { if (e.dataTransfer.files.length) { e.preventDefault(); bring(e.dataTransfer.files); } });
+
+/* ---------- The website maker (the designs are in maker.js) ---------- */
+const DOTS = { fresh: ['#17693A', '#FFC73B', '#F3F7EA'], premium: ['#0E1412', '#C8A15B', '#F1E9DA'], bold: ['#E1002A', '#FFE03D', '#FFFFFF'], warm: ['#B2361D', '#1D5C5A', '#FFF0DC'] };
+const picks = { kind: 'site', trade: 'food', text: 'urdu', look: 'fresh' };
+const FIELDS = { fName: 'name', fOffer: 'offer', fSells: 'sells', fPhone: 'phone', fArea: 'area', fFrom: 'from', fTo: 'to', fLine: 'line', fAbout: 'about' };
+for (const k in DOTS) {
+  const b = document.createElement('button'), d = document.createElement('span'), t = document.createElement('span');
+  b.dataset.v = k; d.className = 'dots'; t.dataset.look = k;
+  DOTS[k].forEach(c => { const i = document.createElement('i'); i.style.background = c; d.append(i); });
+  b.append(d, t); $('looks').append(b);
+}
+function drawForm() {
+  const card = picks.kind === 'card';
+  document.querySelectorAll('[data-pick]').forEach(g => g.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === picks[g.dataset.pick])));
+  document.querySelectorAll('.cardOnly').forEach(el => { el.hidden = !card; });
+  document.querySelectorAll('.siteOnly').forEach(el => { el.hidden = card; });
+  $('build').textContent = say(card ? 'buildCard' : 'build');
+}
+const facts = () => { const d = { ...picks }; for (const f in FIELDS) d[FIELDS[f]] = $(f).value.trim(); return d; };
+function fill(d) {
+  for (const k in picks) if (d[k]) picks[k] = d[k];
+  for (const f in FIELDS) $(f).value = d[FIELDS[f]] || '';
+  drawForm();
+}
+const keepForm = () => keepDraft('form', facts());
+document.querySelectorAll('[data-pick]').forEach(g => g.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  picks[g.dataset.pick] = b.dataset.v; drawForm(); keepForm(); $('askNote').textContent = '';
+}));
+for (const f in FIELDS) $(f).addEventListener('input', () => { $(f).classList.remove('bad'); $('askNote').textContent = ''; keepForm(); });
+$('build').addEventListener('click', () => {
+  const d = facts(), need = (d.kind === 'card' ? ['fName', 'fOffer'] : ['fName', 'fSells']).find(f => !$(f).value.trim());
+  if (need) { $(need).classList.add('bad'); $(need).focus(); $('askNote').textContent = say('askFill'); return; }
+  // Making the same shop again updates it instead of adding another copy.
+  const old = sites.find(x => x.made && x.made.name === d.name && x.made.kind === d.kind);
+  const site = old || { id: newId(), map: {}, gallery: false };
+  site.name = d.kind === 'card' ? d.name + ' (' + say('kCard') + ')' : d.name;
+  site.made = d; site.photos = tray.slice(); site.map = {};
+  site.html = makeSite.make(d, site.photos.length);
+  save(site); show(site);
+});
+let tab = 'make';
+function setTab(t) {
+  tab = t;
+  $('make').hidden = t !== 'make'; $('test').hidden = t !== 'test';
+  document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  // Both ways of working use the same photo step.
+  if (t === 'make') $('make').insertBefore($('photoStep'), $('make').lastElementChild); else $('test').insertBefore($('photoStep'), $('goStep'));
+  $('photoNum').textContent = t === 'make' ? 2 : 3;
+}
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { setTab(b.dataset.tab); keepDraft('tab', tab); }));
 
 /* ---------- Messages ---------- */
 let problem = '', pending = null;
@@ -377,7 +796,7 @@ $('copyPrompt').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(say('ask')); $('copyPrompt').textContent = say('copied'); }
   catch (e) { getSelection().selectAllChildren($('msgPrompt')); }
 });
-$('anyway').addEventListener('click', () => { if (pending) { const h = pending; save(h); show(h); } });
+$('anyway').addEventListener('click', () => { if (pending) { show(newSite(pending)); } });
 
 /* ---------- Paste and go ---------- */
 const box = $('code');
@@ -386,7 +805,7 @@ function showStatus() {
   $('status').textContent = has ? say('got') : '';
   $('clear').hidden = !has;
 }
-function changed() { showStatus(); $('msg').hidden = true; }
+function changed() { showStatus(); $('msg').hidden = true; keepDraft('code', box.value); }
 box.addEventListener('input', changed);
 $('clear').addEventListener('click', () => { box.value = ''; changed(); });
 $('paste').addEventListener('click', async () => {
@@ -404,10 +823,33 @@ $('go').addEventListener('click', () => {
   const r = extract(box.value);
   if (r.problem) return tell(r.problem, r.html);
   $('msg').hidden = true;
-  save(r.html); show(r.html);
+  show(newSite(r.html));
 });
 document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
-setLang(lang);
+setTab('make'); setLang(lang);
+
+// Phones often close this page while Gemini is open, so bring everything back.
+(async () => {
+  db = await openDb();
+  const [kept, photos, form, code, last] = await Promise.all([
+    read('sites', s => s.getAll()), read('draft', s => s.get('photos')), read('draft', s => s.get('form')), read('draft', s => s.get('code')), read('draft', s => s.get('tab'))]);
+  sites = sites.concat((kept || []).sort((a, b) => b.at - a.at));
+  if (photos && !tray.length) tray = photos;
+  if (form && !Object.keys(FIELDS).some(f => $(f).value)) fill(form);
+  if (last === 'test') setTab('test');
+  if (code && !box.value) box.value = code;
+  // Websites saved by the first version of this page.
+  try {
+    const old = JSON.parse(localStorage.getItem(KEY)) || [];
+    if (old.length) {
+      const moved = old.map(x => ({ id: newId(), name: String(x.name), html: String(x.html), photos: [], map: {}, gallery: false, at: x.at || 0 }));
+      sites = sites.concat(moved);
+      if (await write('sites', s => moved.forEach(x => s.put(x)))) localStorage.removeItem(KEY);
+    }
+  } catch (e) {}
+  drawForm(); showStatus(); draw(); drawTray();
+  document.documentElement.dataset.ready = 1;
+})();
 })();
 </script>
 </body>
