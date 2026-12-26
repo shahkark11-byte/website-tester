@@ -223,7 +223,7 @@ ${extra.length ? `<section><div class="in"><h2>${esc(w.photos)}</h2><div class="
 <p class="big" dir="auto">${esc(d.name)}${d.area ? '<br>' + esc(d.area) : ''}</p>
 ${d.from && d.to ? '<p class="sub">' + esc(w.hours) + ': <bdi dir="ltr">' + clock(d.from) + ' – ' + clock(d.to) + '</bdi></p>' : ''}
 <div class="btns">${d.area ? '<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=' + q + '" target="_blank" rel="noopener">' + esc(w.way) + '</a>' : ''}${link ? '<a class="btn line" href="' + link + '" target="_blank" rel="noopener">' + esc(w.msg) + '</a>' : ''}<button class="btn line share">${esc(w.share)}</button></div>
-${d.area ? '<iframe title="Google Maps" loading="lazy" src="https://www.google.com/maps?q=' + q + '&amp;output=embed"></iframe>' : ''}
+${d.area ? '<iframe title="Google Maps" loading="lazy" src="https://www.google.com/maps?q=' + encodeURIComponent(d.area) + '&amp;output=embed"></iframe>' : ''}
 </div></section>
 <footer dir="auto">${esc(d.name)}</footer>
 ${wa && items.length ? '<button class="basket" hidden><span></span><span>' + esc(w.send) + '</span></button>' : ''}
