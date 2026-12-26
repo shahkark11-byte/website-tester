@@ -2,7 +2,7 @@
 <html lang="ur" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>دکان کی ویب سائٹ بنائیں | Shahkar Khan HQ</title>
 <meta name="description" content="دکان کا نام اور تصویریں ڈالیں، ویب سائٹ بن جائے گی۔ مفت، لاگ اِن کی ضرورت نہیں۔">
 <meta property="og:title" content="دکان کی ویب سائٹ بنائیں">
@@ -85,6 +85,15 @@ a.big{display:grid;place-items:center;font-weight:700;color:var(--ink);text-deco
 .panel{flex:none;background:var(--sun);border-bottom:var(--line);padding:4px 12px 10px;max-height:60vh;overflow:auto}
 .panel p{margin:0;font-size:16px}
 .panel .big{min-height:52px;font-size:17px;margin-top:6px}
+#tell{flex:none;background:var(--ink);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+#tellSay{color:var(--sun);font-size:16px;font-weight:700;padding:0 4px 8px;overflow-wrap:anywhere}
+#ideas{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+#ideas button{flex:none;min-height:44px;border:2px solid var(--sun);border-radius:99px;background:none;color:var(--sun);padding:0 16px;font-size:15px;white-space:nowrap}
+.tellRow{display:flex;gap:8px}
+#tellText{flex:1;min-width:0;min-height:52px;border:0;border-radius:12px;background:#fff;color:var(--ink);padding:2px 12px;font:400 16px/1.8 Urdu,system-ui,sans-serif}
+#tellText:focus-visible{outline:3px solid var(--sun);outline-offset:-3px}
+.tellRow button{flex:none;min-width:52px;border:0;border-radius:12px;background:var(--sun);padding:0 14px;font-size:16px}
+#tellUndo{display:grid;place-items:center;background:#fff}
 #sheet{position:absolute;inset:0;z-index:2;background:#0009;display:flex;align-items:flex-end}
 #sheet>div{width:100%;max-height:75%;overflow:auto;background:var(--paper);border-top:var(--line);border-radius:20px 20px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom))}
 #sheet p{margin:0;font-weight:700}
@@ -99,7 +108,8 @@ a.big{display:grid;place-items:center;font-weight:700;color:var(--ink);text-deco
 :root[lang=en] .fields label,:root[lang=en] .pick{line-height:1.5}
 :root[lang=en] .fields :is(input,textarea){font-family:system-ui,sans-serif;line-height:1.4}
 :root[lang=en] .panel p{margin:8px 0}
-:root[lang=en] :is(.steps,.saved,.bar,.panel,#sheet,.tabs) :is(button,a.big){font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.3}
+:root[lang=en] #tellText{font-family:system-ui,sans-serif}
+:root[lang=en] :is(.steps,.saved,.bar,.panel,#sheet,.tabs,#tell) :is(button,a.big){font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.3}
 :root[lang=en] h1{line-height:1.2;margin:20px 0 18px}
 :root[lang=en] h2{line-height:1.3;margin-bottom:12px}
 :root[lang=en] .msg p+p{margin-top:6px}
@@ -132,7 +142,7 @@ a.big{display:grid;place-items:center;font-weight:700;color:var(--ink);text-deco
         <label class="cardOnly"><span data-t="fOffer"></span><input id="fOffer" autocomplete="off" maxlength="90" dir="auto"></label>
         <div class="siteOnly"><div class="pick" data-t="fTrade"></div>
         <div class="chips" data-pick="trade" role="group"><button data-v="food" data-t="food"></button><button data-v="grocery" data-t="grocery"></button><button data-v="clothes" data-t="clothes"></button><button data-v="beauty" data-t="beauty"></button><button data-v="repair" data-t="repair"></button><button data-v="other" data-t="other"></button></div></div>
-        <label class="siteOnly"><span data-t="fSells"></span><small data-t="fSellsHow"></small><textarea id="fSells" autocomplete="off" maxlength="2000" dir="auto"></textarea></label>
+        <label class="siteOnly"><span data-t="fSells"></span><small data-t="fSellsHow"></small><textarea id="fSells" autocomplete="off" maxlength="12000" dir="auto"></textarea></label>
         <label><span data-t="fPhone"></span><input id="fPhone" type="tel" autocomplete="off" maxlength="20" dir="ltr"></label>
         <label><span data-t="fArea"></span><input id="fArea" autocomplete="off" maxlength="80" dir="auto"></label>
         <div class="two siteOnly"><label><span data-t="fFrom"></span><input id="fFrom" type="time"></label><label><span data-t="fTo"></span><input id="fTo" type="time"></label></div>
@@ -194,11 +204,18 @@ a.big{display:grid;place-items:center;font-weight:700;color:var(--ink);text-deco
   <div class="bar" id="bar"><button id="back" data-t="back">واپس</button><button id="pics" data-t="pics" aria-expanded="false"></button><button id="file" data-t="file">فائل ڈاؤن لوڈ</button><button id="full" data-t="full">پوری سکرین</button></div>
   <div class="panel" id="panel" hidden><p id="panelText" role="status"></p><button class="big" id="add2" data-t="addPhotos"></button><button class="big" id="gallery" hidden></button></div>
   <div id="sheet" role="dialog" aria-modal="true" hidden><div><p data-t="choose"></p><ul class="thumbs" id="choices"></ul><button class="big" id="add3" data-t="addPhotos"></button><button class="link" id="closeSheet" data-t="close"></button></div></div>
+  <form id="tell" hidden>
+    <div id="tellSay" role="status" hidden></div>
+    <div id="ideas"></div>
+    <div class="tellRow"><input id="tellText" autocomplete="off" maxlength="300" dir="auto" enterkeyhint="send"><button id="tellGo" data-t="tellGo"></button><button type="button" id="tellUndo" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/></svg></button></div>
+  </form>
   <div id="hint" data-t="hint" hidden>واپس آنے کے لیے فون سے back کریں</div>
 </div>
 <input type="file" id="picker" accept="image/*" multiple hidden>
 
-<script src="maker.js?v=2"></script>
+<script src="maker.js?v=3"></script>
+<script src="helper-model.js?v=1"></script>
+<script src="helper.js?v=1"></script>
 <script>
 (() => {
 'use strict';
@@ -217,10 +234,14 @@ const WORDS = {
     copy: 'یہ پیغام کاپی کریں', copied: 'کاپی ہو گیا', anyway: 'پھر بھی ویب سائٹ دیکھیں',
     code: 'کوڈ', site: 'ویب سائٹ', untitled: 'میری ویب سائٹ',
     ask: 'پوری ویب سائٹ ایک ہی HTML فائل میں بنائیں۔ CSS اور JavaScript بھی اسی فائل میں رکھیں۔ تصویروں کے نام photo1.jpg، photo2.jpg رکھیں۔ شروع سے آخر تک پورا کوڈ دیں۔',
+    tellGo: 'بدلیں', tellHint: 'بتائیں کیا بدلنا ہے', tellUndo: 'واپس کریں',
+    ideas: ['رنگ گہرا کر دیں', 'رنگ لال کر دیں', 'لکھائی بڑی کر دیں', 'تصویریں اوپر کر دیں', 'ڈیزائن بدل دیں', 'نقشہ ہٹا دیں'],
+    did: { dark: 'رنگ گہرا کر دیا۔', light: 'رنگ ہلکا کر دیا۔', color: 'رنگ بدل دیا۔', style: 'ڈیزائن بدل دیا۔', better: 'دوسرا ڈیزائن لگا دیا۔ پسند نہ آئے تو واپس کا بٹن دبائیں۔', textup: 'لکھائی بڑی کر دی۔', textdown: 'لکھائی چھوٹی کر دی۔', photoup: 'تصویریں بڑی کر دیں۔', photodown: 'تصویریں چھوٹی کر دیں۔', round: 'کونے گول کر دیے۔', square: 'کونے سیدھے کر دیے۔', moved: 'جگہ بدل دی۔', hidden: 'ہٹا دیا۔', shown: 'واپس لگا دیا۔', removed: '{name} ہٹا دیا۔', headline: 'بڑی لائن بدل دی۔', name: 'نام بدل دیا۔', story: 'کہانی لکھ دی۔', area: 'پتہ بدل دیا۔', price: '{name} کی قیمت بدل دی۔', added: '{name} شامل کر دیا۔', phone: 'نمبر بدل دیا۔', hours: 'اوقات بدل دیے۔', lang: 'زبان بدل دی۔ آپ کی اپنی لکھی چیزیں ویسی ہی ہیں۔', mainphoto: 'اوپر والی تصویر بدل دی۔', undo: 'پہلے جیسا کر دیا۔', reset: 'سب تبدیلیاں ہٹا دیں۔', noUndo: 'واپس کرنے کے لیے کچھ نہیں ہے۔',
+      cant: 'یہ سمجھ نہیں آیا، یا ابھی نہیں ہو سکتا۔ نیچے سے کوئی چیز آزمائیں۔', notCard: 'یہ کام آفر کارڈ پر نہیں ہوتا۔', which: 'کون سا حصہ؟ جیسے: تصویریں اوپر کر دیں', noPhotos: 'اس کے لیے اور تصویریں چاہییں۔ اوپر تصویریں کا بٹن دبائیں۔', needLine: 'نئی لائن بھی لکھیں، جیسے: بڑی لائن: گرم گرم کھانا', needName: 'نیا نام بھی لکھیں، جیسے: نام: علی سویٹس', needStory: 'کہانی بھی لکھیں، جیسے: کہانی: ہم 1998 سے یہاں ہیں', needArea: 'نیا پتہ بھی لکھیں، جیسے: پتہ: صدر، کراچی', needPrice: 'چیز کا نام اور نئی قیمت لکھیں، جیسے: نان کی قیمت 40 کر دیں', needItem: 'چیز اور قیمت لکھیں، جیسے: لسی 120 شامل کریں', needPhone: 'پورا نمبر بھی لکھیں۔', needHours: 'دونوں وقت لکھیں، جیسے: اوقات 11 سے 11', needLang: 'اردو، Roman Urdu یا English لکھیں۔' },
     tMake: 'ویب سائٹ بنائیں', tTest: 'اپنا کوڈ چلائیں', m1: 'دکان کے بارے میں لکھیں', m3: 'رنگ چنیں، پھر بٹن دبائیں', build: 'ویب سائٹ بنائیں', buildCard: 'آفر کارڈ بنائیں',
     kSite: 'ویب سائٹ', kCard: 'آفر کارڈ', fName: 'دکان کا نام', fOffer: 'آفر کیا ہے؟', fTrade: 'کیسی دکان ہے؟',
     food: 'کھانا', grocery: 'راشن', clothes: 'کپڑے', beauty: 'سیلون', repair: 'مرمت', other: 'کچھ اور',
-    fSells: 'دکان پر کیا ملتا ہے؟', fSellsHow: 'ہر لائن میں ایک چیز اور اس کی قیمت لکھیں، جیسے: بریانی 350',
+    fSells: 'دکان پر کیا ملتا ہے؟', fSellsHow: 'ہر لائن میں ایک چیز اور قیمت، جیسے: بریانی 350۔ لمبا مینو؟ مینو کی تصویر سے لکھائی کاپی کر کے یہاں پیسٹ کر دیں۔',
     fPhone: 'دکان کا WhatsApp نمبر', fArea: 'علاقہ اور شہر', fFrom: 'کھلنے کا وقت', fTo: 'بند ہونے کا وقت', fLine: 'اوپر کی بڑی لائن (نہ لکھیں تو بھی ٹھیک ہے)', fAbout: 'دکان کی کہانی (نہ لکھیں تو بھی ٹھیک ہے)', fText: 'ویب سائٹ کی زبان',
     fresh: 'تازہ', premium: 'شاندار', bold: 'شوخ', warm: 'روایتی', askFill: 'پہلے یہ خانہ بھریں۔', edit: 'تبدیل کریں',
     sPhotos: 'دکان کی تصویریں لگائیں', addPhotos: 'تصویریں چنیں', photoHelp: 'تصویریں خود ویب سائٹ میں لگ جائیں گی۔',
@@ -244,10 +265,14 @@ const WORDS = {
     copy: 'Copy this message', copied: 'Copied', anyway: 'See the website anyway',
     code: 'Code', site: 'Website', untitled: 'My website',
     ask: 'Make the whole website in one HTML file. Put the CSS and JavaScript in the same file. Name the pictures photo1.jpg, photo2.jpg and so on. Give me the full code from start to end.',
+    tellGo: 'Change', tellHint: 'Say what to change', tellUndo: 'Undo',
+    ideas: ['Make it dark', 'Make it red', 'Bigger text', 'Move the photos up', 'Change the design', 'Remove the map'],
+    did: { dark: 'Made it dark.', light: 'Made it light.', color: 'Changed the colour.', style: 'Changed the design.', better: 'Tried another design. Press undo if you liked the last one.', textup: 'Made the text bigger.', textdown: 'Made the text smaller.', photoup: 'Made the photos bigger.', photodown: 'Made the photos smaller.', round: 'Made the corners round.', square: 'Made the corners square.', moved: 'Moved it.', hidden: 'Removed it.', shown: 'Put it back.', removed: 'Removed {name}.', headline: 'Changed the big line.', name: 'Changed the name.', story: 'Wrote the story.', area: 'Changed the address.', price: 'Changed the price of {name}.', added: 'Added {name}.', phone: 'Changed the number.', hours: 'Changed the hours.', lang: 'Changed the language. The words you typed yourself stay the same.', mainphoto: 'Changed the top photo.', undo: 'Put it back as it was.', reset: 'Removed all the changes.', noUndo: 'There is nothing to undo.',
+      cant: 'I did not understand that, or it cannot be done yet. Try one of these.', notCard: 'That does not work on an offer card.', which: 'Which part? For example: move the photos up', noPhotos: 'This needs more photos. Press Photos at the top.', needLine: 'Write the new line too. For example: headline: Hot food all day', needName: 'Write the new name too. For example: name: Ali Sweets', needStory: 'Write the story too. For example: story: We have been here since 1998', needArea: 'Write the new address too. For example: address: Saddar, Karachi', needPrice: 'Write the product and its new price. For example: naan is 40', needItem: 'Write the product and price. For example: add lassi 120', needPhone: 'Write the full number too.', needHours: 'Write both times. For example: open 11 to 11', needLang: 'Write Urdu, Roman Urdu or English.' },
     tMake: 'Make a website', tTest: 'Test my code', m1: 'Tell us about the shop', m3: 'Pick a style, then press the button', build: 'Make the website', buildCard: 'Make the offer card',
     kSite: 'Website', kCard: 'Offer card', fName: 'Shop name', fOffer: 'What is the offer?', fTrade: 'What kind of shop?',
     food: 'Food', grocery: 'Grocery', clothes: 'Clothes', beauty: 'Salon', repair: 'Repairs', other: 'Other',
-    fSells: 'What does the shop sell?', fSellsHow: 'One thing on each line, with its price. For example: Biryani 350',
+    fSells: 'What does the shop sell?', fSellsHow: 'One thing on each line with its price, like: Biryani 350. Long menu? Copy the text from a photo of the menu and paste it here.',
     fPhone: "Shop's WhatsApp number", fArea: 'Area and city', fFrom: 'Opens at', fTo: 'Closes at', fLine: 'Big line at the top (optional)', fAbout: "The shop's story (optional)", fText: 'Language on the website',
     fresh: 'Fresh', premium: 'Premium', bold: 'Bold', warm: 'Warm', askFill: 'Fill in this box first.', edit: 'Edit',
     sPhotos: 'Add photos of the shop', addPhotos: 'Choose photos', photoHelp: 'The photos go into the website by themselves.',
@@ -276,7 +301,7 @@ function setLang(l) {
   $('code').setAttribute('aria-label', say('code'));
   document.querySelectorAll('[data-look]').forEach(el => { el.textContent = say(el.dataset.look); });
   $('askNote').textContent = '';
-  showStatus(); draw(); drawTray(); drawPanel(); drawForm();
+  showStatus(); draw(); drawTray(); drawPanel(); drawForm(); drawTell();
   if (!$('msg').hidden) tell(problem, pending);
 }
 
@@ -401,7 +426,7 @@ function helper(S) {
     if (i >= 0 && !t.src.startsWith('data:')) { t.removeAttribute('srcset'); t.src = holder(i); }
   }, true);
   addEventListener('scroll', () => tell({ y: scrollY }), { passive: true });
-  addEventListener('load', () => { mark(); if (S.y) scrollTo({ top: S.y, behavior: 'instant' }); });
+  addEventListener('load', () => { mark(); const to = S.to && S.to !== 'top' && document.getElementById(S.to); if (to) to.scrollIntoView({ behavior: 'instant' }); else if (S.to) scrollTo({ top: 0, behavior: 'instant' }); else if (S.y) scrollTo({ top: S.y, behavior: 'instant' }); });
 
   for (const k of ['localStorage', 'sessionStorage']) {
     try { window[k].length; } catch (e) {
@@ -625,12 +650,12 @@ function download(item) {
 /* ---------- Show the website ---------- */
 let frame = null, current = null, hintTimer = 0, picking = false, scrolled = 0, slot = -1, spots = 0, spare = 0;
 function show(site) {
-  current = site; scrolled = 0; picking = false;
-  render(); drawPanel();
+  current = site; scrolled = 0; picking = false; past = []; sayTell('');
+  render(); drawPanel(); drawTell();
   $('view').hidden = false; $('home').hidden = true;
   history.pushState('view', '');
 }
-function render() {
+function render(to) {
   const made = build(current, true);
   spots = made.spots; spare = made.spare;
   if (frame) frame.remove();
@@ -638,9 +663,9 @@ function render() {
   frame.title = say('site');
   // Never add allow-same-origin: it would let pasted code read this page.
   frame.setAttribute('sandbox', 'allow-scripts allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-top-navigation-to-custom-protocols');
-  const facts = JSON.stringify({ links: made.links, empty: EMPTY, y: scrolled, picking }).replace(/</g, '\\u003c');
+  const facts = JSON.stringify({ links: made.links, empty: EMPTY, y: scrolled, to, picking }).replace(/</g, '\\u003c');
   frame.srcdoc = addHead(made.html, '<script>(' + helper + ')(' + facts + ')<\/script>');
-  $('view').append(frame);
+  $('panel').after(frame);
 }
 function hide() {
   if (frame) frame.remove();
@@ -651,7 +676,7 @@ function hide() {
 function setFull(on) {
   clearTimeout(hintTimer);
   if (on) setPicking(false);
-  $('bar').hidden = on; $('hint').hidden = !on;
+  $('bar').hidden = on; $('tell').hidden = on || !(current && current.made); $('hint').hidden = !on;
   if (on) hintTimer = setTimeout(() => { $('hint').hidden = true; }, 3000);
 }
 $('full').addEventListener('click', () => {
@@ -703,6 +728,57 @@ function put(ph) {
 }
 $('closeSheet').addEventListener('click', () => history.back());
 $('sheet').addEventListener('click', e => { if (e.target === $('sheet')) history.back(); });
+
+/* ---------- Tell it what to change (websites made here only) ---------- */
+let past = [];
+const snap = () => JSON.stringify({ made: current.made, order: current.photos.map(p => p.id), map: current.map });
+function sayTell(text) { $('tellSay').textContent = text; $('tellSay').hidden = !text; }
+function drawTell() {
+  $('tell').hidden = !(current && current.made);
+  $('tellText').placeholder = say('tellHint'); $('tellText').setAttribute('aria-label', say('tellHint'));
+  $('tellUndo').setAttribute('aria-label', say('tellUndo')); $('tellUndo').hidden = !past.length;
+  $('ideas').textContent = '';
+  say('ideas').forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = t; b.addEventListener('click', () => tellIt(t)); $('ideas').append(b);
+  });
+}
+function goBack(state) {
+  const old = JSON.parse(state), at = id => { const i = old.order.indexOf(id); return i < 0 ? 1e3 : i; };
+  current.made = old.made; current.map = old.map;
+  current.photos.sort((a, b) => at(a.id) - at(b.id));
+}
+function remake(to) {
+  const d = current.made;
+  current.name = d.kind === 'card' ? d.name + ' (' + say('kCard') + ')' : d.name;
+  current.html = makeSite.make(d, current.photos.length);
+  save(current); render(to);
+  // Keep the form in step, so "Edit" and "Make" start from the changed website.
+  fill(d); keepForm(); tray = current.photos.slice(); keepDraft('photos', tray); drawTray();
+}
+function tellIt(text) {
+  if (!text.trim() || !current || !current.made) return;
+  setPicking(false);
+  const before = snap(), d = JSON.parse(before).made, did = siteHelper.run(text, d, current.photos.length), words = say('did');
+  if (did.some(x => x.key === 'undo' || x.key === 'reset')) {
+    const all = did.some(x => x.key === 'reset');
+    if (!past.length) return sayTell(words.noUndo);
+    goBack(all ? past[0] : past.pop()); if (all) past = [];
+    remake(); drawTell(); return sayTell(words[all ? 'reset' : 'undo']);
+  }
+  const photo = did.find(x => x.key === 'mainphoto');
+  if (photo) {
+    const list = current.photos, i = photo.photo > 1 && photo.photo <= list.length ? photo.photo - 1 : 0;
+    if (i) list.unshift(...list.splice(i, 1)); else list.push(list.shift());
+    current.map = {};
+  }
+  sayTell(did.length ? [...new Set(did.map(x => words[x.key].replace('{name}', () => x.name)))].join(' ') : words.cant);
+  if (!photo && JSON.stringify(d) === JSON.stringify(current.made)) return;
+  past.push(before); current.made = d;
+  remake((did.find(x => x.to) || {}).to); drawTell();
+}
+$('tell').addEventListener('submit', e => { e.preventDefault(); const t = $('tellText').value; $('tellText').value = ''; tellIt(t); });
+$('tellUndo').addEventListener('click', () => { const at = past.pop(); if (at) { goBack(at); remake(); drawTell(); sayTell(say('did').undo); } });
 
 /* ---------- Bring photos in: choose, paste or drop ---------- */
 async function bring(files) {
@@ -765,6 +841,8 @@ $('build').addEventListener('click', () => {
   const old = sites.find(x => x.made && x.made.name === d.name && x.made.kind === d.kind);
   const site = old || { id: newId(), map: {}, gallery: false };
   site.name = d.kind === 'card' ? d.name + ' (' + say('kCard') + ')' : d.name;
+  // Changes asked for in the preview stay, unless a new style was picked.
+  if (old && old.made.tw) d.tw = old.made.look === d.look ? old.made.tw : { ...old.made.tw, dark: 0, light: 0, bg: '', main: '' };
   site.made = d; site.photos = tray.slice(); site.map = {};
   site.html = makeSite.make(d, site.photos.length);
   save(site); show(site);

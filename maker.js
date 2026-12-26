@@ -10,17 +10,54 @@ const digits = t => String(t).replace(/[٠-٩۰-۹]/g, d => d.charCodeAt(0) & 15
 function phone(t) {
   let n = digits(t).replace(/\D/g, '').replace(/^00/, '');
   if (/^03\d{9}$/.test(n)) n = '92' + n.slice(1);
-  else if (/^07\d{9}$/.test(n)) n = '44' + n.slice(1);
+  else if (/^0[127]\d{9}$/.test(n)) n = '44' + n.slice(1);
   return n.length > 7 ? n : '';
 }
-// "Chicken biryani 350" becomes a name and a price. A line without a price is fine too.
+// "Chicken biryani 350" becomes a name and a price. A line without a price is fine too,
+// and a line that ends with ":" starts a new part of the menu.
 function products(text) {
-  return digits(text).split('\n').map(line => {
+  text = digits(text).trim();
+  // One short line without prices, such as "karahi, biryani and naan", is a list.
+  if (!/[\n\d]/.test(text)) text = text.replace(/\s*[,،]\s*|\s+(?:and|aur|اور)\s+/gi, '\n');
+  let group = '';
+  return text.split('\n').map(line => {
     line = line.replace(/^[\s•*\-–]+/, '').trim();
-    const m = /^(.*?)[\s\-–—:=,.]+(rs\.?|pkr|₨|£|\$|€|روپے)?\s*(\d[\d,]*(?:\.\d+)?)\s*(rs\.?|pkr|₨|روپے|\/-)?$/i.exec(line);
-    if (!m || !m[1].trim()) return { name: line, price: 0, sign: '' };
-    return { name: m[1].trim(), price: +m[3].replace(/,/g, ''), sign: /[£$€]/.test(m[2] || '') ? m[2] : '' };
-  }).filter(p => p.name).slice(0, 40);
+    if (/^[^\d]*[:：]$/.test(line)) { group = line.slice(0, -1).trim(); return null; }
+    const m = /^(.*?)[\s\-–—:=,.…]+(rs\.?|pkr|₨|£|\$|€|روپے)?\s*(\d[\d,]*(?:\.\d+)?)\s*(rs\.?|pkr|₨|روپے|\/-)?$/i.exec(line);
+    if (!m || !m[1].trim()) return { name: line, price: 0, sign: '', group };
+    return { name: m[1].trim(), price: +m[3].replace(/,/g, ''), sign: /[£$€]/.test(m[2] || '') ? m[2] : '', group };
+  }).filter(p => p && p.name).slice(0, 200);
+}
+// The same list as text again, for the form.
+const lines = list => list.map((p, i) => (p.group && p.group !== (list[i - 1] || {}).group ? p.group + ':\n' : '') + p.name + (p.price ? ' ' + p.sign + p.price : '')).join('\n');
+
+/* ---------- Changes asked for after the website was made (d.tw) ---------- */
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, k) => '#' + rgb(a).map((v, i) => Math.round(v + (rgb(b)[i] - v) * k).toString(16).padStart(2, '0')).join('');
+const lum = h => rgb(h).map(v => (v /= 255) <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((t, v, i) => t + v * [.2126, .7152, .0722][i], 0);
+const contrast = (a, b) => (Math.max(lum(a), lum(b)) + .05) / (Math.min(lum(a), lum(b)) + .05);
+const on = h => contrast(h, '#111111') > contrast(h, '#ffffff') ? '#111111' : '#ffffff';
+// Shift a colour until it can be read on the background.
+const fit = (h, bg) => { const to = lum(bg) > .3 ? '#000000' : '#ffffff'; for (let i = 0; i < 12 && contrast(h, bg) < 3.2; i++) h = mix(h, to, .12); return h; };
+function changes(d, css) {
+  const tw = d.tw || {}; let out = '';
+  if (tw.k) out += ':root{--k:' + tw.k.toFixed(2) + '}';
+  if (Number.isFinite(tw.r)) out += ':root{--r:' + tw.r + 'px}.card img,.hero img{border-radius:' + (tw.r ? '' : '0!important') + '}.btn,.add,.basket{border-radius:' + (tw.r ? 99 : 0) + 'px}' + (tw.r && d.look === 'bold' ? '.hero img{border-radius:28px}' : '');
+  if (tw.cols === 1) out += '@media(max-width:799px){.cards{grid-template-columns:1fr}.cards .card:nth-child(n){grid-column:auto}.cards .card:nth-child(n) img{aspect-ratio:1}}@media(min-width:800px){.cards{grid-template-columns:1fr 1fr}}';
+  if (tw.cols === 3) out += '.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cards .card:nth-child(n){grid-column:auto}.cards .card:nth-child(n) img{aspect-ratio:4/5}.card .p{flex-wrap:wrap}@media(min-width:800px){.cards{grid-template-columns:repeat(5,1fr)}}';
+  if (!tw.dark && !tw.light && !tw.bg && !tw.main) return out;
+  const v = {}; css.replace(/--(bg|ink|main|pop|soft):(#[0-9a-f]{3,6})/gi, (_, k, x) => { v[k] = x.length === 4 ? '#' + [...x.slice(1)].map(c => c + c).join('') : x; });
+  if (tw.dark) { v.bg = d.look === 'premium' ? '#050706' : mix('#101010', tw.main || v.main, .1); v.ink = '#F6F1E8'; }
+  if (tw.light) { v.bg = d.look === 'premium' ? '#FBF7EF' : '#FFFFFF'; v.ink = d.look === 'premium' ? '#1B1712' : v.ink; }
+  if (tw.bg) { v.bg = tw.bg; v.ink = on(tw.bg); }
+  if (tw.main) { v.main = tw.main; if (d.look === 'premium') v.pop = tw.main; }
+  v.soft = mix(v.bg, v.ink, .08); v.main = fit(v.main, v.bg);
+  const pop = fit(v.pop, v.bg);
+  out += ':root{--bg:' + v.bg + ';--ink:' + v.ink + ';--main:' + v.main + ';--on:' + on(v.main) + ';--pop:' + v.pop + ';--soft:' + v.soft + '}';
+  return out + { fresh: '.how,.hero .btn{color:' + on(v.pop) + '}.bar.on{color:var(--on)}',
+    premium: '.hero.pic,.haspic .bar:not(.on){color:#F1E9DA}.hero .btn{color:var(--on)}.tick{color:var(--main)}',
+    bold: '.hero,.bar:not(.on){color:' + on(v.pop) + '}.how{color:var(--on)}.tick{color:' + (contrast(v.pop, v.ink) < 3 ? 'var(--bg)' : 'var(--pop)') + '}',
+    warm: '.how{color:' + on(v.pop) + '}.tick{color:' + pop + '}' }[d.look];
 }
 
 const T = {
@@ -86,15 +123,15 @@ h1,h2,h3{font-weight:400}.hero{padding:88px 20px 20px;text-align:center}
 };
 
 const BASE = `*{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 var(--body),system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 calc(18px*var(--k,1))/1.5 var(--body),system-ui,sans-serif;overflow-x:hidden}
 img{display:block;object-fit:cover;max-width:100%}button,a{font:inherit;color:inherit}button{cursor:pointer}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--head),serif;text-wrap:balance;overflow-wrap:break-word}
-h1{font-size:clamp(50px,15vw,150px);line-height:.95;letter-spacing:-.02em}
-h2{font-size:clamp(36px,9vw,76px);line-height:1;letter-spacing:-.01em;margin-bottom:28px}h3{font-size:20px;line-height:1.2}
+h1{font-size:calc(clamp(50px,15vw,150px)*var(--k,1));line-height:.95;letter-spacing:-.02em}
+h2{font-size:calc(clamp(36px,9vw,76px)*var(--k,1));line-height:1;letter-spacing:-.01em;margin-bottom:28px}h3{font-size:calc(20px*var(--k,1));line-height:1.2}
 .bar{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;transition:background .3s}
 .bar.on{background:var(--bg)}.bar b{font-family:var(--head),serif;font-size:20px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .now{flex:none;font-size:14px;font-weight:700;display:flex;gap:7px;align-items:center}.now::before{content:"";width:9px;height:9px;border-radius:9px;background:#e33}.now.yes::before{background:#2fd06b}
-.hero{position:relative}.sub{font-size:clamp(19px,4.6vw,26px);line-height:1.4;margin:16px 0 0;max-width:30em}.warmc{margin-inline:auto}
+.hero{position:relative}.sub{font-size:calc(clamp(19px,4.6vw,26px)*var(--k,1));line-height:1.4;margin:16px 0 0;max-width:30em}.warmc{margin-inline:auto}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:8px 26px;border:0;border-radius:99px;background:var(--main);color:var(--on);font-weight:700;font-size:18px;text-decoration:none}
 .btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn:active{transform:scale(.98)}
@@ -105,19 +142,20 @@ section{padding:64px 20px}.in{max-width:1100px;margin:auto}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:26px 12px}.card{min-width:0}.card img{width:100%;aspect-ratio:4/5;border-radius:var(--r);margin-bottom:12px}
 .card h3{overflow-wrap:anywhere}@media(max-width:799px){.card:nth-child(odd):last-child{grid-column:1/-1}.card:nth-child(odd):last-child img{aspect-ratio:5/4}}.p{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
 .add{flex:none;min-width:48px;min-height:48px;padding:0 12px;border:0;border-radius:99px;background:var(--main);color:var(--on);font-weight:700;font-size:22px;line-height:1}
-.rows{margin-top:30px}.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid;border-color:color-mix(in srgb,currentColor 25%,transparent)}.row h3{flex:1;min-width:0;overflow-wrap:anywhere;font-size:21px}
+.rows{margin-top:30px}.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid;border-color:color-mix(in srgb,currentColor 25%,transparent)}.row h3{flex:1;min-width:0;overflow-wrap:anywhere;font-size:calc(21px*var(--k,1))}
+.g{margin:34px 0 4px;font-size:calc(28px*var(--k,1));color:var(--main)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:22px}.steps li{display:flex;gap:18px;align-items:center;font:400 clamp(24px,6vw,34px)/1.25 var(--head),serif}.steps i{flex:none;font-style:normal;font-size:1.9em;line-height:1;min-width:1em;opacity:.55}
-.about p{font-size:clamp(22px,5.4vw,34px);line-height:1.4;max-width:26em;white-space:pre-line}
+.about p{font-size:calc(clamp(22px,5.4vw,34px)*var(--k,1));line-height:1.4;max-width:26em;white-space:pre-line}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pics button{padding:0;border:0;background:none}.pics img{width:100%;height:100%;aspect-ratio:1;border-radius:var(--r)}.pics button:nth-child(5n+1){grid-column:1/-1}.pics button:nth-child(5n+1) img{aspect-ratio:4/3}
 .pics button:nth-child(5n+2):last-child,.pics button:nth-child(5n+4):last-child{grid-column:1/-1}
 .visit{background:var(--soft)}.big{font:400 clamp(26px,7vw,48px)/1.25 var(--head),serif;overflow-wrap:break-word}.visit iframe{display:block;width:100%;height:320px;border:0;border-radius:var(--r);margin-top:28px}
 footer{padding:34px 20px 120px;text-align:center}
 .basket{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:auto;background:#128C4A;color:#fff;border:0;border-radius:99px;min-height:64px;padding:8px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:16px;line-height:1.4;box-shadow:0 8px 30px #0005;text-align:start}
 .basket[hidden]{display:none}dialog{border:0;padding:0;background:none;max-width:100vw;max-height:100dvh}dialog img{max-width:96vw;max-height:88dvh;object-fit:contain}dialog::backdrop{background:#000d}
-@media(min-width:800px){.cards,.pics{grid-template-columns:repeat(3,1fr);gap:34px 20px}.steps{grid-template-columns:repeat(3,1fr)}section{padding:96px 32px}.pics button:nth-child(5n+1){grid-column:span 2}.rows{columns:2;column-gap:48px}.row{break-inside:avoid}}
+@media(min-width:800px){.cards,.pics{grid-template-columns:repeat(3,1fr);gap:34px 20px}.steps{grid-template-columns:repeat(3,1fr)}section{padding:96px 32px}.pics button:nth-child(5n+1){grid-column:span 2}.rows{columns:2;column-gap:48px}.row{break-inside:avoid}.g{break-after:avoid}}
 @media(prefers-reduced-motion:reduce){.tick div{animation:none}html{scroll-behavior:auto}}`;
 
-const URDU = `body{line-height:2.1}h1{font-size:clamp(40px,11.5vw,100px);line-height:1.85;letter-spacing:0}h2{font-size:clamp(30px,8vw,58px);line-height:1.9;letter-spacing:0;margin-bottom:14px}h3{font-size:18px;line-height:2.1}.row h3{font-size:19px}.bar b{line-height:2.1;font-size:18px}.sub{line-height:2.1;margin-top:0}.big,.steps li,.about p{line-height:2}.tick{line-height:2.2;padding:4px 0}.btn{line-height:1.9;padding:4px 26px}.hero h1{margin-bottom:0!important}.now{line-height:2}.price{direction:rtl}`;
+const URDU = `body{line-height:2.1}h1{font-size:calc(clamp(40px,11.5vw,100px)*var(--k,1));line-height:1.85;letter-spacing:0}h2{font-size:calc(clamp(30px,8vw,58px)*var(--k,1));line-height:1.9;letter-spacing:0;margin-bottom:14px}h3{font-size:calc(18px*var(--k,1));line-height:2.1}.row h3{font-size:calc(19px*var(--k,1))}.bar b{line-height:2.1;font-size:18px}.sub{line-height:2.1;margin-top:0}.big,.steps li,.about p{line-height:2}.tick{line-height:2.2;padding:4px 0}.btn{line-height:1.9;padding:4px 26px}.hero h1{margin-bottom:0!important}.now{line-height:2}.price{direction:rtl}`;
 
 // Runs in the finished website: basket, open or closed, photo viewer, share.
 function live(D) {
@@ -183,7 +221,7 @@ function shell(d, look, w, css, body, script) {
 ${css}
 </style>
 </head>
-<body class="${urdu ? 'rtl' : 'ltr'}">
+<body class="${urdu ? 'rtl' : 'ltr'}${/class="hero pic"/.test(body) ? ' haspic' : ''}">
 ${body}${script || ''}
 </body>
 </html>`;
@@ -191,12 +229,16 @@ ${body}${script || ''}
 
 /* d: { kind, name, trade, sells, line, offer, phone, area, from, to, about, text, look }, n: how many photos there are */
 function make(d, n) {
-  const w = T[d.text] || T.urdu, look = LOOKS[d.look] || LOOKS.fresh, wa = phone(d.phone || ''), items = products(d.sells || '');
+  const wa = phone(d.phone || ''), w = { ...(T[d.text] || T.urdu) }, look = LOOKS[d.look] || LOOKS.fresh, items = products(d.sells || ''), hide = new Set((d.tw || {}).hide || []);
+  if (/^44/.test(wa)) w.cur = '£';
+  const css = look.css + changes(d, look.css), open = d.from && d.to && !hide.has('hours');
   const link = wa && 'https://wa.me/' + wa, [auto, sub] = w.lines[d.trade] || w.lines.other;
   if (d.kind === 'card') return card(d, n, w, look, wa);
   const price = p => p.price ? '<span class="price">' + esc((p.sign || w.cur) + num(p.price)) + '</span>' : '<span></span>';
   const add = i => wa ? '<button class="add" data-i="' + i + '" aria-label="' + esc(w.add + ': ' + items[i].name) + '">+</button>' : '';
-  const withPic = items.slice(0, Math.max(0, n - 1)), rest = items.slice(withPic.length), extra = [];
+  const withPic = items.slice(0, Math.max(0, n - 1)), inParts = items.some(p => p.group),
+    // A menu with parts is listed in full; the ones with photos are shown first as well.
+    skip = inParts ? 0 : withPic.length, rest = items.slice(skip), extra = [];
   for (let i = withPic.length + 2; i <= n; i++) extra.push(i);
   const place = [d.name, d.area].filter(Boolean).join(', '), q = encodeURIComponent(place);
   const names = items.length ? items.slice(0, 10).map(p => p.name) : [d.name];
@@ -209,27 +251,32 @@ function make(d, n) {
     : d.look === 'bold' ? '<div class="t">' + text + img + under + '</div>'
     : d.look === 'warm' ? '<div class="in"><div class="t">' + text + under + '</div>' + img + '</div>'
     : '<div class="t">' + text + under + img + '</div>';
-  const body = `<div class="bar"><b dir="auto">${esc(d.name)}</b>${d.from && d.to ? '<span class="now"></span>' : ''}</div>
-<header class="hero${n ? ' pic' : ''}">${hero}</header>
-<div class="tick" aria-hidden="true"><div>${strip}${strip}</div></div>
-${items.length ? `<section id="menu"><div class="in"><h2>${esc(w.menu)}</h2>
+  const parts = {
+    menu: items.length ? `<section id="menu"><div class="in"><h2>${esc(w.menu)}</h2>
 ${withPic.length ? '<div class="cards">' + withPic.map((p, i) => '<div class="card">' + photo(i + 2, p.name, ' loading="lazy"') + '<h3 dir="auto">' + esc(p.name) + '</h3><div class="p">' + price(p) + add(i) + '</div></div>').join('\n') + '</div>' : ''}
-${rest.length ? '<div class="rows">' + rest.map((p, i) => '<div class="row"><h3 dir="auto">' + esc(p.name) + '</h3>' + price(p) + add(i + withPic.length) + '</div>').join('\n') + '</div>' : ''}
-</div></section>` : ''}
-${wa && items.length ? `<section class="how"><div class="in"><h2>${esc(w.how)}</h2><ol class="steps">${[w.h1, w.h2, w.h3].map((t, i) => '<li><i>' + (i + 1) + '</i>' + esc(t) + '</li>').join('')}</ol></div></section>` : ''}
-${d.about ? `<section class="about"><div class="in"><h2>${esc(w.about)}</h2><p dir="auto">${esc(d.about)}</p></div></section>` : ''}
-${extra.length ? `<section><div class="in"><h2>${esc(w.photos)}</h2><div class="pics">${extra.map(i => '<button aria-label="' + esc(w.photos) + ' ' + i + '">' + photo(i, d.name, ' loading="lazy"') + '</button>').join('\n')}</div></div></section>` : ''}
-<section class="visit" id="visit"><div class="in"><h2>${esc(w.visit)}</h2>
+${rest.length ? '<div class="rows">' + rest.map((p, i) => (p.group && p.group !== (rest[i - 1] || {}).group ? '<h3 class="g" dir="auto">' + esc(p.group) + '</h3>' : '') + '<div class="row"><h3 dir="auto">' + esc(p.name) + '</h3>' + price(p) + add(i + skip) + '</div>').join('\n') + '</div>' : ''}
+</div></section>` : '',
+    how: wa && items.length ? `<section class="how" id="how"><div class="in"><h2>${esc(w.how)}</h2><ol class="steps">${[w.h1, w.h2, w.h3].map((t, i) => '<li><i>' + (i + 1) + '</i>' + esc(t) + '</li>').join('')}</ol></div></section>` : '',
+    about: d.about ? `<section class="about" id="about"><div class="in"><h2>${esc(w.about)}</h2><p dir="auto">${esc(d.about)}</p></div></section>` : '',
+    photos: extra.length ? `<section id="photos"><div class="in"><h2>${esc(w.photos)}</h2><div class="pics">${extra.map(i => '<button aria-label="' + esc(w.photos) + ' ' + i + '">' + photo(i, d.name, ' loading="lazy"') + '</button>').join('\n')}</div></div></section>` : '',
+    visit: `<section class="visit" id="visit"><div class="in"><h2>${esc(w.visit)}</h2>
 <p class="big" dir="auto">${esc(d.name)}${d.area ? '<br>' + esc(d.area) : ''}</p>
-${d.from && d.to ? '<p class="sub">' + esc(w.hours) + ': <bdi dir="ltr">' + clock(d.from) + ' – ' + clock(d.to) + '</bdi></p>' : ''}
-<div class="btns">${d.area ? '<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=' + q + '" target="_blank" rel="noopener">' + esc(w.way) + '</a>' : ''}${link ? '<a class="btn line" href="' + link + '" target="_blank" rel="noopener">' + esc(w.msg) + '</a>' : ''}<button class="btn line share">${esc(w.share)}</button></div>
-${d.area ? '<iframe title="Google Maps" loading="lazy" src="https://www.google.com/maps?q=' + encodeURIComponent(d.area) + '&amp;output=embed"></iframe>' : ''}
-</div></section>
+${open ? '<p class="sub">' + esc(w.hours) + ': <bdi dir="ltr">' + clock(d.from) + ' – ' + clock(d.to) + '</bdi></p>' : ''}
+<div class="btns">${d.area ? '<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=' + q + '" target="_blank" rel="noopener">' + esc(w.way) + '</a>' : ''}${link ? '<a class="btn line" href="' + link + '" target="_blank" rel="noopener">' + esc(w.msg) + '</a>' : ''}${hide.has('share') ? '' : '<button class="btn line share">' + esc(w.share) + '</button>'}</div>
+${d.area && !hide.has('map') ? '<iframe title="Google Maps" loading="lazy" src="https://www.google.com/maps?q=' + encodeURIComponent(d.area) + '&amp;output=embed"></iframe>' : ''}
+</div></section>`
+  };
+  const order = (d.tw || {}).order || ['menu', 'how', 'about', 'photos', 'visit'];
+  const body = `<div class="bar"><b dir="auto">${esc(d.name)}</b>${open ? '<span class="now"></span>' : ''}</div>
+<header class="hero${n ? ' pic' : ''}">${hero}</header>
+${hide.has('tick') ? '' : '<div class="tick" aria-hidden="true"><div>' + strip + strip + '</div></div>'}
+${order.map(s => hide.has(s) ? '' : parts[s]).filter(Boolean).join('\n')}
 <footer dir="auto">${esc(d.name)}</footer>
 ${wa && items.length ? '<button class="basket" hidden><span></span><span>' + esc(w.send) + '</span></button>' : ''}
-${extra.length ? '<dialog><img alt=""></dialog>' : ''}`;
-  const facts = { from: d.from, to: d.to, open: w.open, shut: w.shut, cur: w.cur, word: w.items, total: w.total, hello: w.hello, wa, items };
-  return shell(d, look, w, BASE + look.css + (d.text === 'urdu' ? URDU : ''), body,
+${extra.length && !hide.has('photos') ? '<dialog><img alt=""></dialog>' : ''}`;
+  const facts = { from: open && d.from, to: open && d.to, open: w.open, shut: w.shut, cur: w.cur, word: w.items, total: w.total, hello: w.hello, wa, items };
+  return shell(d, look, w, BASE + css.slice(0, look.css.length) + (d.text === 'urdu' ? URDU : '') + css.slice(look.css.length), body,
+   
     '\n<script>(' + live + ')(' + JSON.stringify(facts).replace(/</g, '\\u003c') + ')<\/script>');
 }
 
@@ -248,7 +295,7 @@ h1{margin:0;font:var(--w,700) clamp(38px,${'${size}'}vw,84px)/1 var(--head),seri
   const size = len < 16 ? 17 : len < 32 ? 13 : len < 60 ? 10 : 8;
   const body = `<main class="c${n ? '' : ' no'}">${n ? photo(1, d.name) : ''}<div class="b"><p class="k">${esc(w.offer)}</p><h1 dir="auto">${esc(big)}</h1>
 <div class="s"><div><b dir="auto">${esc(d.name)}</b>${d.area ? '<br><span dir="auto">' + esc(d.area) + '</span>' : ''}</div>${wa ? '<div>WhatsApp<br><bdi dir="ltr">' + esc(digits(d.phone)) + '</bdi></div>' : ''}</div></div></main>`;
-  return shell(d, look, w, css.replace('${size}', size).replace('${sizeU}', size * .8), body);
+  return shell(d, look, w, css.replace('${size}', size).replace('${sizeU}', size * .8) + changes(d, look.css), body);
 }
-return { make, products, phone };
+return { make, products, lines, phone };
 })();
